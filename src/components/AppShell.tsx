@@ -1,4 +1,5 @@
 import { Axes } from "./Axes";
+import { FieldControls } from "./FieldControls";
 import { Mark } from "./Mark";
 import { Panel } from "./Panel";
 import { SearchBar } from "./SearchBar";
@@ -16,12 +17,15 @@ export function AppShell() {
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 p-3 md:p-4">
         <div className="flex items-center gap-2 md:grid md:grid-cols-[auto_1fr_auto] md:gap-4">
           <Wordmark />
-          <p className="pointer-events-none hidden text-center text-2xs tracking-[0.16em] text-subtle uppercase md:block">
-            Sample field · not measured terrain
-          </p>
+          <div className="hidden justify-self-center md:block">
+            <FieldControls />
+          </div>
           <div className="pointer-events-auto min-w-0 flex-1 md:w-64 md:flex-none">
             <SearchBar />
           </div>
+        </div>
+        <div className="mt-2 md:hidden">
+          <FieldControls />
         </div>
       </header>
 

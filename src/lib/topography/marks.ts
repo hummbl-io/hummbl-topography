@@ -1,5 +1,5 @@
 import {
-  HUMMBL_LLC_MARK,
+  OBSERVED_MARKS,
   boundsOf,
   project,
   spacePoint,
@@ -14,6 +14,8 @@ export type TerrainMark = Mark & {
   projected: Projected;
 };
 
+export type FieldSource = "all" | "observed";
+
 const SYNTHETIC: Mark[] = LIVE_COUNTRIES.map((c) => ({
   id: `country:${c.id}`,
   kind: "country" as const,
@@ -27,7 +29,7 @@ const SYNTHETIC: Mark[] = LIVE_COUNTRIES.map((c) => ({
   },
 }));
 
-export function buildMarks(extra: Mark[] = [HUMMBL_LLC_MARK]): {
+export function buildMarks(extra: Mark[] = OBSERVED_MARKS): {
   marks: TerrainMark[];
   bounds: SpaceBounds;
 } {
@@ -40,4 +42,12 @@ export function buildMarks(extra: Mark[] = [HUMMBL_LLC_MARK]): {
     projected: project(spaces[i]!, bounds),
   }));
   return { marks, bounds };
+}
+
+export function fieldPoints(marks: TerrainMark[], source: FieldSource): Projected[] {
+  const used =
+    source === "observed"
+      ? marks.filter((m) => m.provenance.status === "observed")
+      : marks;
+  return used.map((m) => m.projected);
 }

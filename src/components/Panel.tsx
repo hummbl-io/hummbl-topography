@@ -11,7 +11,10 @@ export function Panel() {
 function Briefing() {
   const marks = useTerrainStore((s) => s.marks);
   const select = useTerrainStore((s) => s.select);
-  const ranked = [...marks].sort((a, b) => b.scores.topology - a.scores.topology).slice(0, 8);
+  const fieldSource = useTerrainStore((s) => s.fieldSource);
+  const observed = marks
+    .filter((m) => m.provenance.status === "observed")
+    .sort((a, b) => b.scores.topology - a.scores.topology);
 
   return (
     <aside className="flex max-h-full w-full flex-col overflow-hidden rounded-xl bg-card shadow-[var(--shadow-panel)]">
@@ -23,32 +26,27 @@ function Briefing() {
           Topography
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          The land is HUMMBL space, not Earth. Height is the Topology Index.
-          Countries are synthetic furniture. One observed mark (HUMMBL, LLC)
-          sits on the same axes. Sample field except that mark.
+          The land is HUMMBL space. Countries are optional synthetic furniture.
+          Relief is {fieldSource === "observed" ? "observed marks only" : "furniture + observed"}.
+          Same rater on every observed mark — not inter-rater.
         </p>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Highest relief
+          Observed
         </h3>
         <ol className="mt-3 flex flex-col">
-          {ranked.map((c, i) => (
+          {observed.map((c) => (
             <li key={c.id}>
               <button
                 type="button"
                 onClick={() => select(c.id)}
                 className="flex h-11 w-full items-center gap-3 rounded-md px-1 text-left hover:bg-secondary"
               >
-                <span className="w-4 font-mono text-[11px] text-subtle">{i + 1}</span>
-                <span className="flex-1 truncate text-sm">
-                  {c.name}
-                  {c.provenance.status === "observed" ? (
-                    <span className="ml-2 font-mono text-[10px] tracking-wider text-accent uppercase">
-                      observed
-                    </span>
-                  ) : null}
+                <span className="w-10 font-mono text-[10px] tracking-wider text-accent uppercase">
+                  {c.kind}
                 </span>
+                <span className="flex-1 truncate text-sm">{c.name}</span>
                 <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
                   {c.scores.topology}
                 </span>

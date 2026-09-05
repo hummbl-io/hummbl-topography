@@ -12,7 +12,7 @@ This is the sibling of [hummbl-topology](https://github.com/hummbl-io/hummbl-top
 | North (+) | Perspective − Inversion |
 | Up | Topology Index (weighted six-family composite) |
 
-The field is inverse-distance interpolation of those marks, with hillshade and contours. Country scores are synthetic (`src/lib/atlas/sample.ts`). Terrain math and the mark contract live in `hummbl-space`. One observed mark (`team:hummbl-llc`) sits on the same land.
+The field is inverse-distance interpolation of those marks, with hillshade and contours. Country scores are synthetic furniture (`src/lib/atlas/sample.ts`). Toggle **Furniture** to hide them and **Observed land** to rebuild relief from observed marks only. Terrain math and the mark contract live in `hummbl-space`.
 
 ## Quick start
 

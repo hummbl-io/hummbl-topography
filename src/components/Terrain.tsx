@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { CHROMA } from "@/lib/atlas/colors";
-import { useTerrainStore } from "@/lib/topography/store";
+import { useDrawnMarks, useTerrainStore } from "@/lib/topography/store";
 
 function colorAt(t: number): [number, number, number] {
   const x = Math.max(0, Math.min(0.999, t)) * (CHROMA.length - 1);
@@ -29,7 +29,7 @@ export function Terrain() {
   const field = useTerrainStore((s) => s.field);
   const shade = useTerrainStore((s) => s.shade);
   const contours = useTerrainStore((s) => s.contours);
-  const marks = useTerrainStore((s) => s.marks);
+  const marks = useDrawnMarks();
   const selectedId = useTerrainStore((s) => s.selectedId);
   const hoverId = useTerrainStore((s) => s.hoverId);
   const select = useTerrainStore((s) => s.select);
