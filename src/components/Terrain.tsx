@@ -94,11 +94,23 @@ export function Terrain() {
         const [x, y] = toScreen(m.projected.u, m.projected.v, w, h);
         const on = m.id === selectedId;
         const over = m.id === hoverId;
+        const observed = m.provenance.status === "observed";
         ctx.beginPath();
-        ctx.arc(x, y, on ? 5.5 : over ? 4.5 : 3, 0, Math.PI * 2);
-        ctx.fillStyle = on ? "#ecece4" : over ? "#d5ebe2" : "rgba(236,236,228,0.72)";
+        ctx.arc(x, y, observed ? 6.5 : on ? 5.5 : over ? 4.5 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = observed
+          ? "#8fafa0"
+          : on
+            ? "#ecece4"
+            : over
+              ? "#d5ebe2"
+              : "rgba(236,236,228,0.72)";
         ctx.fill();
-        if (on || over) {
+        if (observed) {
+          ctx.strokeStyle = "#ecece4";
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+        }
+        if (on || over || observed) {
           ctx.font = "500 12px Figtree, sans-serif";
           ctx.fillStyle = "#ecece4";
           ctx.fillText(m.name, x + 8, y + 4);

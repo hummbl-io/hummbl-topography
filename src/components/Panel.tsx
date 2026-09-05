@@ -1,6 +1,5 @@
 import { X } from "lucide-react";
-import { FAMILIES, METRIC_BY_ID } from "@/lib/atlas/metrics";
-import { readingFor } from "@/lib/atlas/sample";
+import { FAMILIES, METRIC_BY_ID } from "hummbl-space";
 import { useSelectedMark, useTerrainStore } from "@/lib/topography/store";
 import { cn } from "@/lib/utils";
 
@@ -25,8 +24,8 @@ function Briefing() {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The land is HUMMBL space, not Earth. Height is the Topology Index.
-          East is Composition minus Decomposition; north is Perspective minus
-          Inversion. Countries are marks on the land. Sample field — v0.0.1.
+          Countries are synthetic furniture. One observed mark (HUMMBL, LLC)
+          sits on the same axes. Sample field except that mark.
         </p>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
@@ -42,7 +41,14 @@ function Briefing() {
                 className="flex h-11 w-full items-center gap-3 rounded-md px-1 text-left hover:bg-secondary"
               >
                 <span className="w-4 font-mono text-[11px] text-subtle">{i + 1}</span>
-                <span className="flex-1 truncate text-sm">{c.name}</span>
+                <span className="flex-1 truncate text-sm">
+                  {c.name}
+                  {c.provenance.status === "observed" ? (
+                    <span className="ml-2 font-mono text-[10px] tracking-wider text-accent uppercase">
+                      observed
+                    </span>
+                  ) : null}
+                </span>
                 <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
                   {c.scores.topology}
                 </span>
@@ -66,7 +72,7 @@ function Dossier() {
       <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div>
           <p className="font-mono text-[11px] tracking-wider text-muted-foreground">
-            {selected.iso3}
+            {selected.kind} · {selected.provenance.status}
           </p>
           <h2 className="font-display mt-1 text-2xl leading-tight font-medium italic">
             {selected.name}
@@ -83,7 +89,10 @@ function Dossier() {
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         <p className="text-sm leading-relaxed text-muted-foreground">
-          {readingFor(selected)} Position in HUMMBL space: east {space.x > 0 ? "+" : ""}
+          {selected.provenance.status === "observed"
+            ? `${selected.name} is an observed ${selected.kind} mark. Rater ${selected.provenance.rater}. ${selected.provenance.notes ?? ""}`
+            : `${selected.name} is synthetic furniture from ${selected.provenance.source}. Not a measured national score.`}{" "}
+          Position: east {space.x > 0 ? "+" : ""}
           {space.x}, north {space.y > 0 ? "+" : ""}
           {space.y}, relief {space.z}.
         </p>

@@ -1,8 +1,13 @@
 import { create } from "zustand";
+import {
+  contourAt,
+  contourLevels,
+  hillshade,
+  idwGrid,
+  type HeightField,
+  type Polyline,
+} from "hummbl-space";
 import { buildMarks, type TerrainMark } from "./marks";
-import { idwGrid, type HeightField } from "./field";
-import { contourAt, contourLevels, type Polyline } from "./contour";
-import { hillshade } from "./hillshade";
 
 const GRID = 72;
 const built = buildMarks();

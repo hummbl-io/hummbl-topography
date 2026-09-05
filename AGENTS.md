@@ -8,7 +8,8 @@ Sibling of `hummbl-topology` (graph on the globe). Not `hummbl-compass`’s ecos
 
 ## Scope
 
-- In scope: terrain kernel (`src/lib/topography/`), atlas sample marks (`src/lib/atlas/`), canvas UI, tests, docs, CI.
+- In scope: canvas UI, atlas country furniture (`src/lib/atlas/`), wiring to `hummbl-space`.
+- Terrain math and mark provenance live in `hummbl-space`. Do not fork them here.
 - Out of scope: claiming the field is measured; putting this on a geographic globe; merging with compass; adding auth.
 
 ## Honesty

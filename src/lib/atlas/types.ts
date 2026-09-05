@@ -9,17 +9,8 @@ export type Region =
   | "oceania"
   | "polar";
 
-export type FamilyId =
-  | "perspective"
-  | "inversion"
-  | "composition"
-  | "decomposition"
-  | "recursion"
-  | "systems";
-
-export type MetricId = "topology" | FamilyId;
-
-export type Scores = Record<FamilyId, number> & { topology: number };
+export type { FamilyId, MetricDef, MetricId, Scores } from "hummbl-space";
+import type { Scores } from "hummbl-space";
 
 export type AtlasCountry = {
   id: string;
@@ -35,12 +26,4 @@ export type AtlasCountry = {
 export type Neighbor = {
   country: AtlasCountry;
   similarity: number;
-};
-
-export type MetricDef = {
-  id: MetricId;
-  short: string;
-  label: string;
-  family: FamilyId | null;
-  blurb: string;
 };

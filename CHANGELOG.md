@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Consumes `hummbl-space` for mark contract, axes, and terrain math.
+- First observed mark: HUMMBL, LLC (single rater, low confidence).
+
 ## [0.0.1] - 2026-09-05
 
 ### Added

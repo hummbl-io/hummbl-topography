@@ -1,21 +1,41 @@
+import {
+  HUMMBL_LLC_MARK,
+  boundsOf,
+  project,
+  spacePoint,
+  type Mark,
+  type Projected,
+  type SpaceBounds,
+} from "hummbl-space";
 import { LIVE_COUNTRIES } from "@/lib/atlas/geo";
-import type { AtlasCountry } from "@/lib/atlas/types";
-import { boundsOf, project, spacePoint, type Projected, type SpaceBounds } from "./project";
 
-export type TerrainMark = AtlasCountry & {
+export type TerrainMark = Mark & {
   space: ReturnType<typeof spacePoint>;
   projected: Projected;
 };
 
-export function buildMarks(countries: AtlasCountry[] = LIVE_COUNTRIES): {
+const SYNTHETIC: Mark[] = LIVE_COUNTRIES.map((c) => ({
+  id: `country:${c.id}`,
+  kind: "country" as const,
+  name: c.name,
+  scores: c.scores,
+  provenance: {
+    status: "synthetic" as const,
+    source: "src/lib/atlas/sample.ts",
+    asOf: "2026-09-05",
+    notes: `iso3=${c.iso3}; furniture on the land, not observed national scores`,
+  },
+}));
+
+export function buildMarks(extra: Mark[] = [HUMMBL_LLC_MARK]): {
   marks: TerrainMark[];
   bounds: SpaceBounds;
 } {
-  const live = countries.filter((c) => !c.isVoid);
-  const spaces = live.map((c) => spacePoint(c.scores));
+  const all = [...SYNTHETIC, ...extra];
+  const spaces = all.map((m) => spacePoint(m.scores));
   const bounds = boundsOf(spaces);
-  const marks = live.map((c, i) => ({
-    ...c,
+  const marks = all.map((m, i) => ({
+    ...m,
     space: spaces[i]!,
     projected: project(spaces[i]!, bounds),
   }));

@@ -19,7 +19,10 @@ export function SearchBar() {
     if (!q) return [];
     return marks
       .filter(
-        (c) => c.name.toLowerCase().includes(q) || c.iso3.toLowerCase().includes(q),
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.id.toLowerCase().includes(q) ||
+          c.kind.toLowerCase().includes(q),
       )
       .slice(0, 8);
   }, [marks, query]);
@@ -105,7 +108,7 @@ export function SearchBar() {
               >
                 <span className="truncate text-foreground">{c.name}</span>
                 <span className="font-mono text-[11px] tracking-wider text-muted-foreground">
-                  {c.iso3}
+                  {c.kind}
                 </span>
               </button>
             </li>
