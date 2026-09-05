@@ -1,0 +1,3 @@
+* @hummbl-agent
+/.github/workflows/ @hummbl-agent
+*.md @hummbl-agent

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-background: #0c0d0b;
+  --color-foreground: #ecece4;
+  --color-card: #141512;
+  --color-card-foreground: #ecece4;
+  --color-popover: #181a16;
+  --color-popover-foreground: #ecece4;
+  --color-primary: #c8ccc4;
+  --color-primary-foreground: #0c0d0b;
+  --color-secondary: #1a1c18;
+  --color-secondary-foreground: #ecece4;
+  --color-muted: #1a1c18;
+  --color-muted-foreground: #8a8c84;
+  --color-accent: #8fafa0;
+  --color-accent-foreground: #0c0d0b;
+  --color-border: rgb(236 236 228 / 0.12);
+  --color-subtle: #6a6c64;
+  --color-chroma-0: #1a221e;
+  --color-chroma-1: #243830;
+  --color-chroma-2: #2f5346;
+  --color-chroma-3: #3d6e5c;
+  --color-chroma-4: #5b927c;
+  --color-chroma-5: #8eb9a8;
+  --color-chroma-6: #d5ebe2;
+
+  --text-2xs: 0.6875rem;
+  --radius-xl: 1.5rem;
+  --radius: 0.75rem;
+
+  --shadow-panel:
+    0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -16px rgb(0 0 0 / 0.55);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

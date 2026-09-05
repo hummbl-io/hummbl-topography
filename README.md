@@ -1,0 +1,42 @@
+# HUMMBL Topography
+
+Relief of Base120 space. **v0.0.1** — sample field, not measured terrain.
+
+This is the sibling of [hummbl-topology](https://github.com/hummbl-io/hummbl-topology). Topology is a graph on the globe (countries as nodes, similarity as edges). Topography is a **surface in HUMMBL space**. Countries are marks on the land; they are not the land.
+
+## Axes
+
+| Axis | Meaning |
+|---|---|
+| East (+) | Composition − Decomposition |
+| North (+) | Perspective − Inversion |
+| Up | Topology Index (weighted six-family composite) |
+
+The field is inverse-distance interpolation of those marks, with hillshade and contours. Sample scores come from the same generator as Topology (`src/lib/atlas/sample.ts`).
+
+## Quick start
+
+Node 22+.
+
+```powershell
+cd $env:USERPROFILE\PROJECTS\hummbl-topography
+npm ci
+npm run dev
+```
+
+http://127.0.0.1:8080/
+
+```powershell
+npm run typecheck
+npm test
+npm run build
+```
+
+## Not this repo
+
+- `hummbl-topology` — choropleth world atlas
+- `hummbl-compass` `hummbl-topology.json` — which `hummbl-*` repo a task belongs in
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

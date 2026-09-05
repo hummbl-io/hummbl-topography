@@ -1,0 +1,10 @@
+# Changelog
+
+## [0.0.1] - 2026-09-05
+
+### Added
+
+- HUMMBL-space topography: IDW relief, hillshade, contours.
+- Axes: Composition−Decomposition × Perspective−Inversion, height = Topology Index.
+- Sample country marks from the Topology atlas generator.
+- Lean Vite + React app (no Grok App Builder chrome).
