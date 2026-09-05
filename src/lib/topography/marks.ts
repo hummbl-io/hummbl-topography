@@ -1,22 +1,21 @@
 import {
   OBSERVED_MARKS,
-  boundsOf,
-  project,
-  spacePoint,
+  layoutCatalog,
+  type FieldSource,
   type Mark,
   type Projected,
-  type SpaceBounds,
+  type SpacePoint,
 } from "hummbl-space";
 import { LIVE_COUNTRIES } from "@/lib/atlas/geo";
 
+export type { FieldSource };
+
 export type TerrainMark = Mark & {
-  space: ReturnType<typeof spacePoint>;
+  space: SpacePoint;
   projected: Projected;
 };
 
-export type FieldSource = "all" | "observed";
-
-const SYNTHETIC: Mark[] = LIVE_COUNTRIES.map((c) => ({
+const FURNITURE: Mark[] = LIVE_COUNTRIES.map((c) => ({
   id: `country:${c.id}`,
   kind: "country" as const,
   name: c.name,
@@ -29,19 +28,14 @@ const SYNTHETIC: Mark[] = LIVE_COUNTRIES.map((c) => ({
   },
 }));
 
-export function buildMarks(extra: Mark[] = OBSERVED_MARKS): {
-  marks: TerrainMark[];
-  bounds: SpaceBounds;
-} {
-  const all = [...SYNTHETIC, ...extra];
-  const spaces = all.map((m) => spacePoint(m.scores));
-  const bounds = boundsOf(spaces);
-  const marks = all.map((m, i) => ({
-    ...m,
-    space: spaces[i]!,
-    projected: project(spaces[i]!, bounds),
+export const CATALOG: Mark[] = [...FURNITURE, ...OBSERVED_MARKS];
+
+export function sceneMarks(source: FieldSource): TerrainMark[] {
+  return layoutCatalog(CATALOG, source).map((row) => ({
+    ...row.mark,
+    space: row.space,
+    projected: row.projected,
   }));
-  return { marks, bounds };
 }
 
 export function fieldPoints(marks: TerrainMark[], source: FieldSource): Projected[] {

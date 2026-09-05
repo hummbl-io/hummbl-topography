@@ -8,6 +8,8 @@
 - First observed mark: HUMMBL, LLC (single rater, low confidence).
 - Observed repo marks for space / topography / topology.
 - Furniture toggle and observed-only relief.
+- Default land is observed-only; furniture off. Observed marks reproject to fill the view.
+- Dossier shows extra raters when present; none yet.
 
 ## [0.0.1] - 2026-09-05
 

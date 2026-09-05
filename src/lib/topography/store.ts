@@ -7,27 +7,23 @@ import {
   type HeightField,
   type Polyline,
 } from "hummbl-space";
-import {
-  buildMarks,
-  fieldPoints,
-  type FieldSource,
-  type TerrainMark,
-} from "./marks";
+import { fieldPoints, sceneMarks, type FieldSource, type TerrainMark } from "./marks";
 
 const GRID = 72;
-const built = buildMarks();
+const DEFAULT_SOURCE: FieldSource = "observed";
 
-function relief(marks: TerrainMark[], source: FieldSource) {
+function relief(source: FieldSource) {
+  const marks = sceneMarks(source);
   const field = idwGrid(fieldPoints(marks, source), GRID, GRID);
   const shade = hillshade(field);
   const contours = contourLevels(field.zMin, field.zMax, 7).map((level) => ({
     level,
     lines: contourAt(field, level),
   }));
-  return { field, shade, contours };
+  return { marks, field, shade, contours };
 }
 
-const initial = relief(built.marks, "all");
+const initial = relief(DEFAULT_SOURCE);
 
 type TerrainState = {
   marks: TerrainMark[];
@@ -46,23 +42,23 @@ type TerrainState = {
   setFieldSource: (source: FieldSource) => void;
 };
 
-export const useTerrainStore = create<TerrainState>((set, get) => ({
-  marks: built.marks,
+export const useTerrainStore = create<TerrainState>((set) => ({
+  marks: initial.marks,
   field: initial.field,
   shade: initial.shade,
   contours: initial.contours,
   selectedId: null,
   hoverId: null,
   query: "",
-  showFurniture: true,
-  fieldSource: "all",
+  showFurniture: false,
+  fieldSource: DEFAULT_SOURCE,
   select: (selectedId) => set({ selectedId }),
   hover: (hoverId) => set({ hoverId }),
   setQuery: (query) => set({ query }),
   setShowFurniture: (showFurniture) => set({ showFurniture }),
   setFieldSource: (fieldSource) => {
-    const next = relief(get().marks, fieldSource);
-    set({ fieldSource, ...next });
+    const next = relief(fieldSource);
+    set({ fieldSource, showFurniture: fieldSource === "all", ...next });
   },
 }));
 

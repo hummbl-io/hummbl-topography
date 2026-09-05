@@ -27,8 +27,9 @@ function Briefing() {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The land is HUMMBL space. Countries are optional synthetic furniture.
-          Relief is {fieldSource === "observed" ? "observed marks only" : "furniture + observed"}.
-          Same rater on every observed mark — not inter-rater.
+          Default land is observed marks only. Furniture is synthetic countries
+          (off unless you turn it on). Same rater on every observed mark —
+          not inter-rater.
         </p>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
@@ -94,6 +95,25 @@ function Dossier() {
           {space.x}, north {space.y > 0 ? "+" : ""}
           {space.y}, relief {space.z}.
         </p>
+        {selected.ratings && selected.ratings.length > 0 ? (
+          <div className="mt-4">
+            <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Other raters
+            </h3>
+            <ul className="mt-2 flex flex-col gap-1 text-sm text-muted-foreground">
+              {selected.ratings.map((r) => (
+                <li key={r.rater}>
+                  {r.rater} · TX {r.scores.topology}
+                  {r.notes ? ` — ${r.notes}` : ""}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p className="mt-4 text-xs text-subtle">
+            No second rater yet. See hummbl-space/docs/observed/_second-rater.md.
+          </p>
+        )}
         <ul className="mt-4 flex flex-col gap-2.5">
           {FAMILIES.map((id) => {
             const def = METRIC_BY_ID[id];
