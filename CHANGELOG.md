@@ -5,7 +5,7 @@
 ### Added
 
 - Consumes `hummbl-space` for mark contract, axes, and terrain math.
-- First observed mark: HUMMBL, LLC (single rater, low confidence).
+- First observed mark: HUMMBL (single rater, low confidence).
 - Observed repo marks for space / topography / topology.
 - Furniture toggle and observed-only relief.
 - Default land is observed-only; furniture off. Observed marks reproject to fill the view.
