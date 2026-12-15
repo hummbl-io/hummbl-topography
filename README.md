@@ -2,7 +2,7 @@
 
 Relief of Base120 space. **v0.0.1** — sample field, not measured terrain.
 
-This is the sibling of [hummbl-topology](https://github.com/hummbl-io/hummbl-topology). Topology is a graph on the globe (countries as nodes, similarity as edges). Topography is a **surface in HUMMBL space**. Countries are marks on the land; they are not the land.
+This is the sibling of [hummbl-topology](https://github.com/hummbl-io/hummbl-topology) (internal repo — fleet members only). Topology is a graph on the globe (countries as nodes, similarity as edges). Topography is a **surface in HUMMBL space**. Countries are marks on the land; they are not the land.
 
 ## Axes
 
