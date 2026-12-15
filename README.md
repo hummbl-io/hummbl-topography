@@ -19,7 +19,8 @@ The field is inverse-distance interpolation of those marks, with hillshade and c
 Node 22+.
 
 ```powershell
-cd $env:USERPROFILE\PROJECTS\hummbl-topography
+git clone https://github.com/hummbl-io/hummbl-topography.git
+cd hummbl-topography
 npm ci
 npm run dev
 ```
