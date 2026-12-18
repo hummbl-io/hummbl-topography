@@ -16,10 +16,17 @@ The field is inverse-distance interpolation of those marks, with hillshade and c
 
 ## Quick start
 
-Node 22+.
+Node 22+. This repo depends on a sibling checkout of `hummbl-space`
+(internal repo) — `package.json`
+uses `file:../hummbl-space` and `vite.config.ts` aliases `hummbl-space` to
+`../hummbl-space/src/index.ts`, so the two repos must sit side by side.
 
 ```powershell
-cd $env:USERPROFILE\PROJECTS\hummbl-topography
+cd $env:USERPROFILE\PROJECTS
+# sibling checkouts: hummbl-space next to hummbl-topography
+gh repo clone hummbl-io/hummbl-space
+git clone https://github.com/hummbl-io/hummbl-topography.git
+cd hummbl-topography
 npm ci
 npm run dev
 ```
