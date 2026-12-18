@@ -46,4 +46,4 @@ npm run build
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Dual-licensed under MIT OR Apache-2.0 — see [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), and [LICENSE-APACHE](LICENSE-APACHE).

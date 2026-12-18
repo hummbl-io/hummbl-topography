@@ -11,12 +11,12 @@ commercial representation rights.
 
 ## Code Use
 
-You may use, copy, modify, and distribute the code under the Apache 2.0 license.
+You may use, copy, modify, and distribute the code under the MIT OR Apache-2.0 license (your choice).
 Review `LICENSE` for the controlling license terms.
 
 ## Brand And Service Rights
 
-The Apache 2.0 license does not grant permission to:
+The MIT OR Apache-2.0 licenses do not grant permission to:
 
 - use HUMMBL marks or logos as your own;
 - present a fork as an official HUMMBL release;

@@ -19,7 +19,7 @@ hummbl-topography renders the relief of HUMMBL space as a surface. Height is Top
 | SECURITY.md | Present | Basic security policy |
 | CHANGELOG.md | Present | Changelog exists |
 | CONTRIBUTING.md | Present | Contributing guidelines |
-| LICENSE | Present | Apache 2.0 |
+| LICENSE | Present | MIT OR Apache-2.0 (SF-036) |
 | package.json | Present | Vite + TypeScript project |
 | CI | Not configured | No workflow files |
 | Tests | Not configured | No test files |

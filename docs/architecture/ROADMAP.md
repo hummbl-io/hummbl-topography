@@ -29,4 +29,4 @@
 
 ---
 
-_Copyright 2026 HUMMBL. All rights reserved._
+_Copyright 2026 Reuben Bowlby. Licensed MIT OR Apache-2.0 (SF-036)._
