@@ -11,7 +11,7 @@
 
 - **Class:** application
 - **Visibility:** public
-- **License:** Apache-2.0
+- **License:** MIT OR Apache-2.0 (SF-036)
 
 ## 2. Scope
 
@@ -22,7 +22,7 @@ This constitution operates under the HUMMBL Repo Standard. This constitution may
 1. **Synthetic data honesty.** `src/lib/atlas/sample.ts` is synthetic. The interpolated DEM is a sample field. README, UI, and any external claim must say that. Changing interpolation does not create evidence.
 2. **HUMMBL space axes.** East = Composition−Decomposition, North = Perspective−Inversion, Up = Topology Index. These axes must not be aliased to lat/lon.
 3. **Mark contract.** Terrain math and mark provenance live in hummbl-space. Do not fork them here.
-4. **Apache-2.0 license.** The license is Apache-2.0, unchanged.
+4. **Dual license.** The license is MIT OR Apache-2.0, copyright Reuben Bowlby, per owner license rule SF-036 (hummbl-io/agents#2844, 2026-12-18), which supersedes the prior Apache-2.0-only invariant.
 5. **Receipt integrity.** Any KRINEIA chain is append-only and SHA-256-chained.
 
 ## 4. Normative files

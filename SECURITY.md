@@ -4,4 +4,4 @@ Report vulnerabilities privately via [Security Advisories](https://github.com/hu
 
 Expected response: 48 hours.
 
-Apache 2.0 — see [LICENSE](LICENSE).
+MIT OR Apache-2.0 — see [LICENSE](LICENSE).

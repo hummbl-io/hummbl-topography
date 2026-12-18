@@ -3,7 +3,7 @@
 Status: public boundary
 Last updated: 2026-07-03
 
-This repository is a visualization artifact. The Apache 2.0 license applies to
+This repository is a visualization artifact. The MIT OR Apache-2.0 licenses apply to
 code reuse. HUMMBL brand use is controlled separately.
 
 ## Naming

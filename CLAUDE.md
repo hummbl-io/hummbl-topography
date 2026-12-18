@@ -33,6 +33,6 @@ Node 22+.
 
 - `src/lib/atlas/sample.ts` is synthetic — say so in all external claims
 - Terrain math and mark provenance live in hummbl-space — do not fork them here
-- Apache 2.0 license
+- Dual-licensed MIT OR Apache-2.0 (SF-036, copyright Reuben Bowlby)
 - Conventional Commits
 - Private repo: CI uses `[self-hosted, Linux]`
